@@ -1,0 +1,48 @@
+
+{
+  "family": "fridgemystery-task",
+  "executionRoleArn": "arn:aws:iam::637609433419:role/ecsTaskExecutionRole",
+  "networkMode": "awsvpc",
+  "containerDefinitions": [
+    {
+      "name": "Main",
+      "image": "637609433419.dkr.ecr.ap-southeast-2.amazonaws.com/fridgemystery:latest",
+      "cpu": 0,
+      "essential": true,
+      "portMappings": [
+        {
+          "containerPort": 8501,
+          "hostPort": 8501,
+          "protocol": "tcp",
+          "name": "main-8501-tcp",
+          "appProtocol": "http"
+        }
+      ],
+      "environment": [],
+      "secrets": [
+        {
+          "name": "GROQ_API_KEY",
+          "valueFrom": "arn:aws:secretsmanager:ap-southeast-2:637609433419:secret:fridgemystery/groq-NcFU3x:GROQ_API_KEY::"
+        }
+      ],
+      "logConfiguration": {
+        "logDriver": "awslogs",
+        "options": {
+          "awslogs-group": "/ecs/fridgemystery-task",
+          "awslogs-create-group": "true",
+          "awslogs-region": "ap-southeast-2",
+          "awslogs-stream-prefix": "ecs"
+        }
+      }
+    }
+  ],
+  "requiresCompatibilities": [
+    "FARGATE"
+  ],
+  "cpu": "512",
+  "memory": "1024",
+  "runtimePlatform": {
+    "cpuArchitecture": "X86_64",
+    "operatingSystemFamily": "LINUX"
+  }
+}
