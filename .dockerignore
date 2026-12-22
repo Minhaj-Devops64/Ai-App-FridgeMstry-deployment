@@ -1,0 +1,7 @@
+.env
+.venv/
+.git/
+__pycache__/
+*.pyc
+test_groq.py
+.streamlit/secrets.toml
